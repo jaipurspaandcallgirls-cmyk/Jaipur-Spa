@@ -1,0 +1,36 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { services } from "../../data/services";
+import ContactButtons from "../../components/ContactButtons.astro";
+
+export function getStaticPaths() {
+  return services.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+---
+
+<Layout title={`${service.title} in Jaipur`} description={service.description}>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">Home / Services / {service.title}</nav>
+        <h1>{service.title}</h1>
+        <p>{service.description}</p>
+      </div>
+    </section>
+    <section class="content-section">
+      <div class="container prose">
+        <h2>What to confirm before booking</h2>
+        <p>Service scope, total pricing, duration, location, age requirements, consent, cancellation terms, and safety procedures should be confirmed before any appointment.</p>
+        <h2>Jaipur service area</h2>
+        <p>Confirmed Jaipur areas will be published only after the business verifies its service coverage.</p>
+        <a class="button button-dark" href="/contact">Make an enquiry</a>
+        <ContactButtons />
+      </div>
+    </section>
+  </main>
+</Layout>

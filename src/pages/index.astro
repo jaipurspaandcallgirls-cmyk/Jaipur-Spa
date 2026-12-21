@@ -1,0 +1,175 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getTelegramUrl, getWhatsAppUrl, siteConfig } from "../config/site";
+
+const whatsappUrl = getWhatsAppUrl();
+const telegramUrl = getTelegramUrl();
+
+const services = [
+  {
+    number: "01",
+    title: "Relaxation Massage",
+    copy: "A calm, restorative appointment experience designed around comfort and individual preference.",
+  },
+  {
+    number: "02",
+    title: "Therapeutic Care",
+    copy: "Wellness-focused care with clear boundaries, professional service expectations, and personal attention.",
+  },
+  {
+    number: "03",
+    title: "Private Appointments",
+    copy: "Discreet enquiry and booking support for guests seeking a refined, unhurried experience.",
+  },
+];
+
+const faqs = [
+  {
+    question: "How do I make an appointment enquiry?",
+    answer: "Use the WhatsApp or Telegram link when available. Provide the preferred service and time, and the team will confirm availability and requirements.",
+  },
+  {
+    question: "What should I expect during a spa appointment?",
+    answer: "Expect clear pricing, informed consent, professional boundaries, and a respectful environment. Do not proceed if an advertised service is unclear or unlawful.",
+  },
+  {
+    question: "Are all listings and photographs verified?",
+    answer: "Only lawfully permitted, adult, voluntary listings with documented consent should be published. This website will not publish fabricated availability or unverified claims.",
+  },
+];
+---
+
+<Layout
+  title="Premium Spa & Wellness Enquiries in Jaipur"
+  description="Discover a refined, professional spa and wellness enquiry experience in Jaipur, Rajasthan."
+  isHome={true}
+>
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Wellness in Jaipur</p>
+          <h1 class="display">
+            A refined space for <span>rest and care.</span>
+          </h1>
+          <p class="hero-lead">
+            Professional wellness appointments, thoughtful service, and clear communication in a calm Jaipur setting.
+          </p>
+          <div class="hero-actions">
+            {whatsappUrl && (
+              <a class="button button-gold" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                WhatsApp Enquiry
+              </a>
+            )}
+            {telegramUrl && (
+              <a class="button button-outline" href={telegramUrl} target="_blank" rel="noopener noreferrer">
+                Telegram
+              </a>
+            )}
+            {!whatsappUrl && !telegramUrl && (
+              <a class="button button-gold" href="#contact">View Contact Options</a>
+            )}
+          </div>
+          <div class="trust-row" aria-label="Service principles">
+            <span>Adults only</span>
+            <span>Clear consent</span>
+            <span>Lawful services</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Our services</p>
+            <h2 class="section-heading">Careful appointments, thoughtfully delivered.</h2>
+          </div>
+          <p class="section-copy">Clear information and professional boundaries are essential before every appointment.</p>
+        </div>
+        <div class="service-grid">
+          {services.map((service) => (
+            <article class="service-card">
+              <span class="card-number">{service.number}</span>
+              <h3>{service.title}</h3>
+              <p>{service.copy}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section experience" id="experience">
+      <div class="container experience-grid">
+        <div class="experience-panel">
+          <p class="eyebrow">The experience</p>
+          <blockquote>Comfort begins with clarity, consent, and respect.</blockquote>
+          <small>Our service principles</small>
+        </div>
+        <div>
+          <p class="eyebrow">Why choose us</p>
+          <h2 class="section-heading">A professional, considered approach.</h2>
+          <div class="feature-list" id="safety">
+            <article class="feature-item">
+              <span class="feature-icon" aria-hidden="true">01</span>
+              <div>
+                <h3>Verified and lawful</h3>
+                <p>Only adult, voluntary, and lawfully permitted services may be advertised or accepted.</p>
+              </div>
+            </article>
+            <article class="feature-item">
+              <span class="feature-icon" aria-hidden="true">02</span>
+              <div>
+                <h3>Privacy-conscious</h3>
+                <p>Enquiries should use clear consent and minimum necessary personal information.</p>
+              </div>
+            </article>
+            <article class="feature-item">
+              <span class="feature-icon" aria-hidden="true">03</span>
+              <div>
+                <h3>Clear boundaries</h3>
+                <p>Every appointment should have transparent service details, pricing, and safety expectations.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq">
+      <div class="container faq-grid">
+        <div>
+          <p class="eyebrow">Frequently asked</p>
+          <h2 class="section-heading">Useful answers before you enquire.</h2>
+        </div>
+        <div class="faq-list">
+          {faqs.map((faq) => (
+            <details class="faq-item">
+              <summary>{faq.question}</summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-strip" id="contact">
+      <div class="container contact-inner">
+        <h2>Begin with a clear, respectful enquiry.</h2>
+        <div class="contact-actions">
+          {whatsappUrl && (
+            <a class="button button-dark" href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          )}
+          {telegramUrl && (
+            <a class="button button-dark" href={telegramUrl} target="_blank" rel="noopener noreferrer">Telegram</a>
+          )}
+          {!whatsappUrl && !telegramUrl && (
+            <span class="button button-dark">Contact details pending configuration</span>
+          )}
+        </div>
+      </div>
+    </section>
+  </main>
+
+</Layout>

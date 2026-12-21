@@ -1,0 +1,39 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getTelegramUrl, getWhatsAppUrl } from "../config/site";
+import ContactButtons from "../components/ContactButtons.astro";
+
+const whatsappUrl = getWhatsAppUrl();
+const telegramUrl = getTelegramUrl();
+---
+
+<Layout
+  title="Contact Jaipur Spa"
+  description="Contact the Jaipur team through verified WhatsApp or Telegram details."
+>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">Home / Contact</nav>
+        <h1>Make a clear, respectful enquiry.</h1>
+        <p>Verified contact options will appear here once the business supplies and validates them.</p>
+      </div>
+    </section>
+    <section class="content-section">
+      <div class="container">
+        {whatsappUrl || telegramUrl ? (
+          <div class="contact-actions">
+            {whatsappUrl && <a class="button button-dark" href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a>}
+            {telegramUrl && <a class="button button-dark" href={telegramUrl} target="_blank" rel="noopener noreferrer">Telegram</a>}
+          </div>
+        ) : (
+          <div class="empty-state">
+            <h2>Contact details pending configuration.</h2>
+            <p>No dummy number or account is displayed. Please provide verified WhatsApp and Telegram details before launch.</p>
+          </div>
+        )}
+        <ContactButtons />
+      </div>
+    </section>
+  </main>
+</Layout>

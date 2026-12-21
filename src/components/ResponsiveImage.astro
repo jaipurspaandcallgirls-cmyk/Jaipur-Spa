@@ -1,0 +1,37 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  eager?: boolean;
+  sizes?: string;
+  className?: string;
+}
+
+const {
+  src,
+  alt,
+  width,
+  height,
+  eager = false,
+  sizes = "(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw",
+  className,
+} = Astro.props;
+
+const url = new URL(src, "https://media.example.com");
+const separator = url.search ? "&" : "?";
+---
+
+<img
+  src={`${url.toString()}${separator}width=${width}`}
+  srcset={`${url.toString()}${separator}width=320 320w, ${url.toString()}${separator}width=640 640w, ${url.toString()}${separator}width=${width} ${width}w`}
+  sizes={sizes}
+  alt={alt}
+  width={width}
+  height={height}
+  loading={eager ? "eager" : "lazy"}
+  fetchpriority={eager ? "high" : "auto"}
+  decoding="async"
+  class={className}
+/>

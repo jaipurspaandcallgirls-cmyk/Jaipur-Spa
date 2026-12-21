@@ -1,0 +1,40 @@
+---
+import { siteConfig } from "../config/site";
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">J</span>
+          <span>
+            <span class="brand-name">{siteConfig.name}</span>
+            <span class="brand-location">Jaipur, Rajasthan</span>
+          </span>
+        </a>
+        <p>Professional, lawful, and privacy-conscious wellness enquiries in Jaipur.</p>
+      </div>
+      <div class="footer-column">
+        <h3>Explore</h3>
+        <a href="/services">Services</a>
+        <a href="/profiles">Profiles</a>
+        <a href="/about">About</a>
+      </div>
+      <div class="footer-column">
+        <h3>Legal</h3>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="/legal">Safety & Legal</a>
+      </div>
+      <div class="footer-column">
+        <h3>Location</h3>
+        <span>{siteConfig.location}</span>
+        <span>Rajasthan, India</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © {new Date().getFullYear()} {siteConfig.name}. Adults only. Services subject to applicable law.
+    </div>
+  </div>
+</footer>

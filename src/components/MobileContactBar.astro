@@ -1,0 +1,16 @@
+---
+import { getTelegramUrl, getWhatsAppUrl } from "../config/site";
+const whatsappUrl = getWhatsAppUrl("Hello, I would like to enquire.");
+const telegramUrl = getTelegramUrl();
+---
+
+{(whatsappUrl || telegramUrl) && (
+  <div class="mobile-contact-bar" aria-label="Quick contact">
+    {whatsappUrl && (
+      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    )}
+    {telegramUrl && (
+      <a href={telegramUrl} target="_blank" rel="noopener noreferrer">Telegram</a>
+    )}
+  </div>
+)}

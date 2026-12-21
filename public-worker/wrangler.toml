@@ -1,0 +1,8 @@
+name = "jaipur-spa-public"
+main = "src/index.ts"
+compatibility_date = "2025-12-21"
+
+[assets]
+directory = "../dist"
+binding = "ASSETS"
+not_found_handling = "404-page"

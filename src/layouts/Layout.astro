@@ -1,0 +1,44 @@
+---
+import "../styles/global.css";
+import { siteConfig } from "../config/site";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import MobileContactBar from "../components/MobileContactBar.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  isHome?: boolean;
+  noindex?: boolean;
+}
+
+const { title, description, isHome = false, noindex = false } = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, siteConfig.canonicalBase);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#191817" />
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex,nofollow" />}
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl.toString()} />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <Header isHome={isHome} />
+    <slot />
+    <Footer />
+    <MobileContactBar />
+  </body>
+</html>

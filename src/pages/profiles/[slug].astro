@@ -1,0 +1,21 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ContactButtons from "../../components/ContactButtons.astro";
+
+export function getStaticPaths() {
+  return [];
+}
+---
+
+<Layout title="Profile unavailable" description="No profile is currently published.">
+  <main>
+    <section class="not-found">
+      <div class="container">
+        <h1>Profile unavailable</h1>
+        <p>This listing has not been published or may no longer be available.</p>
+        <a class="button button-dark" href="/profiles">Return to profiles</a>
+        <ContactButtons />
+      </div>
+    </section>
+  </main>
+</Layout>

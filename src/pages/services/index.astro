@@ -1,0 +1,30 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { services } from "../../data/services";
+---
+
+<Layout
+  title="Spa & Wellness Services in Jaipur"
+  description="Review the professional wellness service categories available for enquiry in Jaipur."
+>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">Home / Services</nav>
+        <h1>Services for considered care.</h1>
+        <p>Review each service category and make an enquiry only after confirming suitability, pricing, and boundaries.</p>
+      </div>
+    </section>
+    <section class="content-section">
+      <div class="container content-grid">
+        {services.map((service) => (
+          <article class="content-card">
+            <h2>{service.title}</h2>
+            <p>{service.description}</p>
+            <a class="button button-dark" href={`/services/${service.slug}`}>View details</a>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+</Layout>

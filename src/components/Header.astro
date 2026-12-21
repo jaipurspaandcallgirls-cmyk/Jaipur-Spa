@@ -1,0 +1,32 @@
+---
+import { getWhatsAppUrl, siteConfig } from "../config/site";
+interface Props {
+  isHome?: boolean;
+}
+
+const { isHome = false } = Astro.props;
+const whatsappUrl = getWhatsAppUrl();
+---
+
+<header class:list={["site-header", { "inner-header": !isHome }]}>
+  <nav class="container nav" aria-label="Primary navigation">
+    <a class="brand" href="/" aria-label={`${siteConfig.name} home`}>
+      <span class="brand-mark" aria-hidden="true">J</span>
+      <span>
+        <span class="brand-name">{siteConfig.name}</span>
+        <span class="brand-location">Jaipur, Rajasthan</span>
+      </span>
+    </a>
+    <div class="nav-links">
+      <a href="/services">Services</a>
+      <a href="/profiles">Profiles</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      {whatsappUrl && (
+        <a class="button button-gold" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+          Enquire
+        </a>
+      )}
+    </div>
+  </nav>
+</header>
