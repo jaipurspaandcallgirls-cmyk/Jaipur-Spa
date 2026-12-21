@@ -15,8 +15,10 @@ app.onError((error, c) => {
 app.use(
   "*",
   cors({
-    origin: (origin, c) =>
-      origin === c.env.PUBLIC_APP_ORIGIN ? origin : "",
+    origin: (origin, c) => {
+      const allowedOrigins = c.env.PUBLIC_APP_ORIGIN?.split(",").map((value: string) => value.trim()) ?? [];
+      return allowedOrigins.includes(origin) ? origin : "";
+    },
     allowMethods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   }),
 );

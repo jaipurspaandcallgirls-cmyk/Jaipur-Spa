@@ -3,7 +3,6 @@ main = "src/index.ts"
 compatibility_date = "2025-12-21"
 
 [vars]
-PUBLIC_APP_ORIGIN = "https://www.example.com"
 CF_ACCESS_TEAM_DOMAIN = ""
 CF_ACCESS_AUDIENCE = ""
 R2_ACCOUNT_ID = ""

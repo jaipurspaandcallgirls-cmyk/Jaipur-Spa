@@ -52,8 +52,8 @@ adminRoutes.get("/dashboard", async (c) => {
 adminRoutes.get("/profiles", async (c) => {
   const sql = createDatabase(c.env.DATABASE_URL);
   const profiles = await sql`
-    SELECT id, title, slug, description, status, adult_verified,
-           consent_documented, published_at, updated_at
+    SELECT id, title, slug, description, seo_title, seo_description,
+           status, adult_verified, consent_documented, published_at, updated_at
     FROM profiles
     ORDER BY updated_at DESC
   `;
@@ -141,6 +141,25 @@ adminRoutes.post("/profiles/:id/publish", async (c) => {
   return c.json({ data: profile });
 });
 
+adminRoutes.post("/profiles/:id/unpublish", async (c) => {
+  const sql = createDatabase(c.env.DATABASE_URL);
+  const id = c.req.param("id");
+  const [profile] = await sql`
+    UPDATE profiles
+    SET status = 'DRAFT', published_at = NULL, updated_at = now()
+    WHERE id = ${id}::uuid
+      AND status = 'PUBLISHED'
+    RETURNING *
+  `;
+  if (!profile) return c.json({ error: "Published profile not found" }, 404);
+  const identity = c.get("identity");
+  await sql`
+    INSERT INTO admin_audit_logs (actor_id, action, entity_type, entity_id, details)
+    VALUES (${identity.id}::uuid, 'PROFILE_UNPUBLISHED', 'profile', ${id}, '{}'::jsonb)
+  `;
+  return c.json({ data: profile });
+});
+
 adminRoutes.post("/profiles/:id/archive", async (c) => {
   const sql = createDatabase(c.env.DATABASE_URL);
   const id = c.req.param("id");
@@ -155,6 +174,25 @@ adminRoutes.post("/profiles/:id/archive", async (c) => {
   await sql`
     INSERT INTO admin_audit_logs (actor_id, action, entity_type, entity_id, details)
     VALUES (${identity.id}::uuid, 'PROFILE_ARCHIVED', 'profile', ${id}, '{}'::jsonb)
+  `;
+  return c.json({ data: profile });
+});
+
+adminRoutes.post("/profiles/:id/restore", async (c) => {
+  const sql = createDatabase(c.env.DATABASE_URL);
+  const id = c.req.param("id");
+  const [profile] = await sql`
+    UPDATE profiles
+    SET status = 'DRAFT', archived_at = NULL, published_at = NULL, updated_at = now()
+    WHERE id = ${id}::uuid
+      AND status = 'ARCHIVED'
+    RETURNING *
+  `;
+  if (!profile) return c.json({ error: "Archived profile not found" }, 404);
+  const identity = c.get("identity");
+  await sql`
+    INSERT INTO admin_audit_logs (actor_id, action, entity_type, entity_id, details)
+    VALUES (${identity.id}::uuid, 'PROFILE_RESTORED', 'profile', ${id}, '{}'::jsonb)
   `;
   return c.json({ data: profile });
 });

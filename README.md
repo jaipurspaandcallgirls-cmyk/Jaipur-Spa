@@ -44,13 +44,24 @@ npm run typecheck
 npm run dev
 ```
 
-The local API runs at `http://localhost:8787`. Its ignored `api/.dev.vars` file should contain the pooled Neon `DATABASE_URL` for the development branch and `PUBLIC_APP_ORIGIN=http://localhost:4321`. Do not commit this file or expose the connection string in browser code.
+The local API runs at `http://localhost:8787`. Its ignored `api/.dev.vars` file should contain the pooled Neon `DATABASE_URL` for the development branch and a comma-separated `PUBLIC_APP_ORIGIN` allowlist for the public site and admin UI. Do not commit this file or expose the connection string in browser code. Set the production allowlist as a Worker variable before deploying.
 
 Health and public database endpoints are available at `/v1/health`, `/v1/services`, and `/v1/profiles`. Administrative endpoints require Cloudflare Access and return `401` without an authenticated admin identity.
 
 The migration `api/migrations/001_init.sql` has been applied to the Neon `dev` branch. Test changes there before applying migrations to production.
 
 ## Admin setup
+
+The admin app runs on `http://localhost:5173`:
+
+```bash
+Set-Location admin
+npm install
+Copy-Item .env.example .env.local
+npm run dev
+```
+
+The admin frontend calls the API using `VITE_API_URL`. Profile create/edit, verification fields, status filters, publish, unpublish, archive, and restore actions are connected to the protected API. Local profile changes require a valid Cloudflare Access session; configure the Access application and seed an authorized admin before using privileged operations.
 
 1. Configure a Cloudflare Access application for the admin hostname.
 2. Set `CF_ACCESS_TEAM_DOMAIN` and `CF_ACCESS_AUDIENCE` in the Worker environment.
