@@ -1,7 +1,8 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import { services } from "../../data/services";
 import ContactButtons from "../../components/ContactButtons.astro";
+import { services, type Service } from "../../data/services";
+import { teamProfiles } from "../../data/team";
 
 export function getStaticPaths() {
   return services.map((service) => ({
@@ -10,27 +11,89 @@ export function getStaticPaths() {
   }));
 }
 
-const { service } = Astro.props;
+const { service } = Astro.props as { service: Service };
+const availableWith = teamProfiles.filter((profile) =>
+  profile.serviceSlugs.includes(service.slug),
+);
+const enquiryMessage = `Hello, I would like to enquire about ${service.title}.`;
 ---
 
-<Layout title={`${service.title} in Jaipur`} description={service.description}>
+<Layout title={`${service.title} in Jaipur | Jaipur Spa`} description={service.shortDescription}>
   <main>
     <section class="page-hero">
       <div class="container">
-        <nav class="breadcrumbs" aria-label="Breadcrumb">Home / Services / {service.title}</nav>
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          Home / Services / {service.title}
+        </nav>
+        <p class="eyebrow">{service.category} treatment</p>
         <h1>{service.title}</h1>
-        <p>{service.description}</p>
+        <p>{service.shortDescription}</p>
       </div>
     </section>
+
     <section class="content-section">
       <div class="container prose">
-        <h2>What to confirm before booking</h2>
-        <p>Service scope, total pricing, duration, location, age requirements, consent, cancellation terms, and safety procedures should be confirmed before any appointment.</p>
-        <h2>Jaipur service area</h2>
-        <p>Confirmed Jaipur areas will be published only after the business verifies its service coverage.</p>
-        <a class="button button-dark" href="/contact">Make an enquiry</a>
-        <ContactButtons />
+        <h2>About this treatment</h2>
+        <p>{service.description}</p>
+
+        <h2>Duration &amp; indicative pricing</h2>
+        <div class="option-list">
+          {service.options.map((option) => (
+            <div class="option-row">
+              <strong>{option.minutes} minutes</strong>
+              <span>₹{option.priceInr.toLocaleString("en-IN")}</span>
+            </div>
+          ))}
+        </div>
+        <p class="price-hint">
+          Indicative rates for sample content; the final price is confirmed at enquiry.
+        </p>
+
+        <h2>Benefits</h2>
+        <ul>
+          {service.benefits.map((benefit) => <li>{benefit}</li>)}
+        </ul>
+
+        <h2>What to expect</h2>
+        <ol>
+          {service.whatToExpect.map((step) => <li>{step}</li>)}
+        </ol>
+
+        <h2>Before your session</h2>
+        <p>{service.preparation}</p>
+        <p><strong>Best suited for:</strong> {service.idealFor}</p>
+
+        <h2>Confirm before booking</h2>
+        <p>
+          Service scope, total pricing, duration, location, age requirements,
+          consent, cancellation terms, and safety procedures should be confirmed
+          before any appointment.
+        </p>
+        <ContactButtons message={enquiryMessage} />
       </div>
     </section>
+
+    {availableWith.length > 0 && (
+      <section class="section service-team">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Our team</p>
+              <h2 class="section-heading">Therapists offering {service.title}.</h2>
+            </div>
+            <a class="button button-outline button-on-light" href="/profiles">View all therapists</a>
+          </div>
+          <div class="team-mini-grid">
+            {availableWith.map((profile) => (
+              <a class="team-mini-card" href={`/profiles/${profile.slug}`}>
+                <strong>{profile.displayName}</strong>
+                <span>{profile.role} · {profile.experienceYears} yrs experience</span>
+                <small>View profile &rarr;</small>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
   </main>
 </Layout>

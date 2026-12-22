@@ -1,0 +1,63 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ResponsiveImage from "../../components/ResponsiveImage.astro";
+import ContactButtons from "../../components/ContactButtons.astro";
+import { galleryImages } from "../../data/localImages";
+---
+
+<Layout
+  title="Photo Gallery | Jaipur Spa"
+  description="Browse the Jaipur Spa general photo gallery and enquire about appointments."
+>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">Home / Gallery</nav>
+        <h1>A closer look at Jaipur Spa.</h1>
+        <p>
+          A general collection of profile photographs. Select any image to view
+          it at full size, or browse individual
+          <a href="/profiles">profile galleries</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="container">
+        <div class="gallery-heading">
+          <p class="eyebrow">General gallery</p>
+          <h2 class="section-heading">{galleryImages.length} photographs</h2>
+        </div>
+        <div class="profile-gallery gallery-grid">
+          {galleryImages.map((image) => (
+            <a
+              class="gallery-item"
+              href={image.src}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open ${image.alt} in full size`}
+            >
+              <ResponsiveImage
+                src={image.src}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
+                sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
+              />
+            </a>
+          ))}
+        </div>
+        <div class="profile-enquiry">
+          <div>
+            <p class="eyebrow">Appointment enquiry</p>
+            <h2 class="section-heading">Ready to get in touch?</h2>
+            <p class="section-copy">
+              Confirm availability, services, and pricing directly with the team.
+            </p>
+            <ContactButtons />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

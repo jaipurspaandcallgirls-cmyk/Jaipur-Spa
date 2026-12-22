@@ -4,26 +4,47 @@ import { services } from "../../data/services";
 ---
 
 <Layout
-  title="Spa & Wellness Services in Jaipur"
-  description="Review the professional wellness service categories available for enquiry in Jaipur."
+  title="Spa & Wellness Services in Jaipur | Jaipur Spa"
+  description="Explore massage and wellness rituals in Jaipur with clear durations, indicative pricing, and professional boundaries."
 >
   <main>
     <section class="page-hero">
       <div class="container">
         <nav class="breadcrumbs" aria-label="Breadcrumb">Home / Services</nav>
         <h1>Services for considered care.</h1>
-        <p>Review each service category and make an enquiry only after confirming suitability, pricing, and boundaries.</p>
+        <p>
+          Choose from relaxation, therapeutic, and traditional wellness rituals.
+          Every session begins with a consultation and is confirmed with clear
+          pricing before your visit.
+        </p>
       </div>
     </section>
     <section class="content-section">
-      <div class="container content-grid">
-        {services.map((service) => (
-          <article class="content-card">
-            <h2>{service.title}</h2>
-            <p>{service.description}</p>
-            <a class="button button-dark" href={`/services/${service.slug}`}>View details</a>
-          </article>
-        ))}
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Treatment menu</p>
+            <h2 class="section-heading">Thoughtfully delivered bodywork.</h2>
+          </div>
+          <p class="section-copy">
+            Rates shown are indicative and confirmed when you enquire. Please
+            share any health considerations in advance.
+          </p>
+        </div>
+        <div class="content-grid">
+          {services.map((service) => (
+            <article class="content-card service-card-detailed">
+              <p class="eyebrow">{service.category}</p>
+              <h2>{service.title}</h2>
+              <p>{service.shortDescription}</p>
+              <p class="price-hint">
+                From ₹{service.options[0].priceInr.toLocaleString("en-IN")} /
+                {service.options[0].minutes} min
+              </p>
+              <a class="button button-dark" href={`/services/${service.slug}`}>View details</a>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   </main>

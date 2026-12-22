@@ -8,23 +8,39 @@ const telegramUrl = getTelegramUrl();
 ---
 
 <Layout
-  title="Contact Jaipur Spa"
-  description="Contact the Jaipur team through verified WhatsApp or Telegram details."
+  title="Contact Jaipur Spa | Appointment Enquiries"
+  description="Contact the Jaipur Spa team through WhatsApp or Telegram to confirm availability, treatments, and pricing."
 >
   <main>
     <section class="page-hero">
       <div class="container">
         <nav class="breadcrumbs" aria-label="Breadcrumb">Home / Contact</nav>
+        <p class="eyebrow">Appointment enquiries</p>
         <h1>Make a clear, respectful enquiry.</h1>
-        <p>Verified contact options will appear here once the business supplies and validates them.</p>
+        <p>
+          Send your preferred treatment, duration, and day. Our team will
+          confirm availability, the final price, and any suitability questions
+          before your visit.
+        </p>
       </div>
     </section>
     <section class="content-section">
       <div class="container">
         {whatsappUrl || telegramUrl ? (
-          <div class="contact-actions">
-            {whatsappUrl && <a class="button button-dark" href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a>}
-            {telegramUrl && <a class="button button-dark" href={telegramUrl} target="_blank" rel="noopener noreferrer">Telegram</a>}
+          <div class="prose">
+            <h2>What to include in your message</h2>
+            <ul>
+              <li>Treatment name from our <a href="/services">treatment menu</a></li>
+              <li>Preferred duration (for example, 60 or 90 minutes)</li>
+              <li>Preferred day and time window</li>
+              <li>Any therapist preference from the <a href="/profiles">team page</a></li>
+              <li>Relevant health considerations, allergies, or sensitivities</li>
+            </ul>
+            <p class="price-hint">
+              An enquiry is not a confirmed booking until our team replies with
+              availability and final pricing.
+            </p>
+            <ContactButtons />
           </div>
         ) : (
           <div class="empty-state">
@@ -32,7 +48,6 @@ const telegramUrl = getTelegramUrl();
             <p>No dummy number or account is displayed. Please provide verified WhatsApp and Telegram details before launch.</p>
           </div>
         )}
-        <ContactButtons />
       </div>
     </section>
   </main>

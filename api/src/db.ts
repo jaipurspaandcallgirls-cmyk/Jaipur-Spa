@@ -5,6 +5,7 @@ export interface Bindings {
   PUBLIC_APP_ORIGIN?: string;
   CF_ACCESS_TEAM_DOMAIN?: string;
   CF_ACCESS_AUDIENCE?: string;
+  LOCAL_DEV_AUTH?: string;
   R2_ACCOUNT_ID?: string;
   R2_ACCESS_KEY_ID?: string;
   R2_SECRET_ACCESS_KEY?: string;

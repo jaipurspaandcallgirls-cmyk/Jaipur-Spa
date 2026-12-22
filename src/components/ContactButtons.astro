@@ -1,6 +1,14 @@
 ---
 import { getTelegramUrl, getWhatsAppUrl } from "../config/site";
-const whatsappUrl = getWhatsAppUrl("Hello, I would like to enquire about a service.");
+
+interface Props {
+  message?: string;
+}
+
+const { message } = Astro.props;
+const whatsappUrl = getWhatsAppUrl(
+  message ?? "Hello, I would like to enquire about a service.",
+);
 const telegramUrl = getTelegramUrl();
 ---
 

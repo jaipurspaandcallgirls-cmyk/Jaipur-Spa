@@ -1,47 +1,19 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { getTelegramUrl, getWhatsAppUrl, siteConfig } from "../config/site";
+import ResponsiveImage from "../components/ResponsiveImage.astro";
+import { getTelegramUrl, getWhatsAppUrl } from "../config/site";
+import { faqs } from "../data/faq";
+import { models } from "../data/localImages";
+import { services } from "../data/services";
+import { teamProfiles } from "../data/team";
 
 const whatsappUrl = getWhatsAppUrl();
 const telegramUrl = getTelegramUrl();
-
-const services = [
-  {
-    number: "01",
-    title: "Relaxation Massage",
-    copy: "A calm, restorative appointment experience designed around comfort and individual preference.",
-  },
-  {
-    number: "02",
-    title: "Therapeutic Care",
-    copy: "Wellness-focused care with clear boundaries, professional service expectations, and personal attention.",
-  },
-  {
-    number: "03",
-    title: "Private Appointments",
-    copy: "Discreet enquiry and booking support for guests seeking a refined, unhurried experience.",
-  },
-];
-
-const faqs = [
-  {
-    question: "How do I make an appointment enquiry?",
-    answer: "Use the WhatsApp or Telegram link when available. Provide the preferred service and time, and the team will confirm availability and requirements.",
-  },
-  {
-    question: "What should I expect during a spa appointment?",
-    answer: "Expect clear pricing, informed consent, professional boundaries, and a respectful environment. Do not proceed if an advertised service is unclear or unlawful.",
-  },
-  {
-    question: "Are all listings and photographs verified?",
-    answer: "Only lawfully permitted, adult, voluntary listings with documented consent should be published. This website will not publish fabricated availability or unverified claims.",
-  },
-];
 ---
 
 <Layout
-  title="Premium Spa & Wellness Enquiries in Jaipur"
-  description="Discover a refined, professional spa and wellness enquiry experience in Jaipur, Rajasthan."
+  title="Premium Spa & Wellness in Jaipur | Jaipur Spa"
+  description="Professional massage and wellness rituals in Jaipur with clear pricing, trained therapists, private treatment rooms, and respectful enquiries."
   isHome={true}
 >
   <main>
@@ -53,7 +25,9 @@ const faqs = [
             A refined space for <span>rest and care.</span>
           </h1>
           <p class="hero-lead">
-            Professional wellness appointments, thoughtful service, and clear communication in a calm Jaipur setting.
+            Professional massage and wellness rituals in Jaipur, delivered by
+            trained therapists in private, calm treatment rooms with transparent
+            pricing and clear boundaries.
           </p>
           <div class="hero-actions">
             {whatsappUrl && (
@@ -71,9 +45,9 @@ const faqs = [
             )}
           </div>
           <div class="trust-row" aria-label="Service principles">
-            <span>Adults only</span>
-            <span>Clear consent</span>
-            <span>Lawful services</span>
+            <span>Trained therapists</span>
+            <span>Private treatment rooms</span>
+            <span>Clear pricing</span>
           </div>
         </div>
       </div>
@@ -86,17 +60,73 @@ const faqs = [
             <p class="eyebrow">Our services</p>
             <h2 class="section-heading">Careful appointments, thoughtfully delivered.</h2>
           </div>
-          <p class="section-copy">Clear information and professional boundaries are essential before every appointment.</p>
+          <p class="section-copy">
+            From gentle relaxation to focused therapeutic bodywork, every
+            session starts with a consultation and an agreed pressure level.
+          </p>
         </div>
         <div class="service-grid">
-          {services.map((service) => (
+          {services.slice(0, 3).map((service, index) => (
             <article class="service-card">
-              <span class="card-number">{service.number}</span>
+              <span class="card-number">0{index + 1}</span>
               <h3>{service.title}</h3>
-              <p>{service.copy}</p>
+              <p>{service.shortDescription}</p>
+              <p class="price-hint">
+                From ₹{service.options[0].priceInr.toLocaleString("en-IN")} /
+                {service.options[0].minutes} min
+              </p>
+              <a class="text-link" href={`/services/${service.slug}`}>View treatment &rarr;</a>
             </article>
           ))}
         </div>
+        <p class="gallery-note">
+          See the <a href="/services">full treatment menu</a> including
+          Aromatherapy, Abhyanga, Hot Stone, and Express rituals.
+        </p>
+      </div>
+    </section>
+
+    <section class="section featured" id="profiles">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Our therapists</p>
+            <h2 class="section-heading">Meet the people behind the care.</h2>
+          </div>
+          <p class="section-copy">
+            View individual profiles, specialties, languages, and galleries,
+            then enquire about the therapist who suits your needs.
+          </p>
+        </div>
+        <div class="model-grid">
+          {teamProfiles.map((profile) => {
+            const model = models.find((item) => item.slug === profile.slug)!;
+            return (
+              <article class="model-card">
+                <a class="model-card-link" href={`/profiles/${profile.slug}`}>
+                  <div class="model-card-media">
+                    <ResponsiveImage
+                      src={model.images[0].src}
+                      alt={`${profile.displayName}, ${profile.role}`}
+                      width={model.images[0].width}
+                      height={model.images[0].height}
+                      sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
+                    />
+                    <span class="model-count">{model.images.length} photos</span>
+                  </div>
+                  <div class="model-card-body">
+                    <h3>{profile.displayName}</h3>
+                    <p class="model-role">{profile.role}</p>
+                    <span class="model-card-cta">View profile &rarr;</span>
+                  </div>
+                </a>
+              </article>
+            );
+          })}
+        </div>
+        <p class="gallery-note">
+          Also browse the <a href="/gallery">general photo gallery</a>.
+        </p>
       </div>
     </section>
 
@@ -114,22 +144,22 @@ const faqs = [
             <article class="feature-item">
               <span class="feature-icon" aria-hidden="true">01</span>
               <div>
-                <h3>Verified and lawful</h3>
-                <p>Only adult, voluntary, and lawfully permitted services may be advertised or accepted.</p>
+                <h3>Consultation first</h3>
+                <p>Every appointment begins with a short discussion of focus areas, pressure, and any health considerations.</p>
               </div>
             </article>
             <article class="feature-item">
               <span class="feature-icon" aria-hidden="true">02</span>
               <div>
                 <h3>Privacy-conscious</h3>
-                <p>Enquiries should use clear consent and minimum necessary personal information.</p>
+                <p>Private treatment rooms, fresh linens between guests, and discreet enquiry handling with minimal personal data.</p>
               </div>
             </article>
             <article class="feature-item">
               <span class="feature-icon" aria-hidden="true">03</span>
               <div>
                 <h3>Clear boundaries</h3>
-                <p>Every appointment should have transparent service details, pricing, and safety expectations.</p>
+                <p>Professional bodywork only, with transparent service details, indicative rates, and confirmation before booking.</p>
               </div>
             </article>
           </div>
@@ -171,5 +201,4 @@ const faqs = [
       </div>
     </section>
   </main>
-
 </Layout>

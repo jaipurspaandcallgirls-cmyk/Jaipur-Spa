@@ -4,8 +4,18 @@
   <url><loc>https://www.example.com/services/</loc></url>
   <url><loc>https://www.example.com/services/relaxation-massage/</loc></url>
   <url><loc>https://www.example.com/services/therapeutic-care/</loc></url>
-  <url><loc>https://www.example.com/services/private-appointments/</loc></url>
+  <url><loc>https://www.example.com/services/aromatherapy-massage/</loc></url>
+  <url><loc>https://www.example.com/services/abhyanga-oil-ritual/</loc></url>
+  <url><loc>https://www.example.com/services/head-neck-shoulder/</loc></url>
+  <url><loc>https://www.example.com/services/hot-stone-therapy/</loc></url>
   <url><loc>https://www.example.com/profiles/</loc></url>
+  <url><loc>https://www.example.com/profiles/model-1/</loc></url>
+  <url><loc>https://www.example.com/profiles/model-2/</loc></url>
+  <url><loc>https://www.example.com/profiles/model-3/</loc></url>
+  <url><loc>https://www.example.com/profiles/model-4/</loc></url>
+  <url><loc>https://www.example.com/profiles/model-5/</loc></url>
+  <url><loc>https://www.example.com/profiles/model-6/</loc></url>
+  <url><loc>https://www.example.com/gallery/</loc></url>
   <url><loc>https://www.example.com/about/</loc></url>
   <url><loc>https://www.example.com/contact/</loc></url>
   <url><loc>https://www.example.com/privacy/</loc></url>

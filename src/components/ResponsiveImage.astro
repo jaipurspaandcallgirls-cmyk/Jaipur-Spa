@@ -1,4 +1,6 @@
 ---
+import { isRemoteImage, resolveImageSrc } from "../config/media";
+
 interface Props {
   src: string;
   alt: string;
@@ -19,14 +21,20 @@ const {
   className,
 } = Astro.props;
 
-const url = new URL(src, "https://media.example.com");
-const separator = url.search ? "&" : "?";
+const remote = isRemoteImage(src);
+const resolvedSrc = resolveImageSrc(src, width);
+const srcset = remote
+  ? [320, 640, width]
+      .filter((value, index, all) => all.indexOf(value) === index)
+      .map((value) => `${resolveImageSrc(src, value)} ${value}w`)
+      .join(", ")
+  : undefined;
 ---
 
 <img
-  src={`${url.toString()}${separator}width=${width}`}
-  srcset={`${url.toString()}${separator}width=320 320w, ${url.toString()}${separator}width=640 640w, ${url.toString()}${separator}width=${width} ${width}w`}
-  sizes={sizes}
+  src={resolvedSrc}
+  srcset={srcset}
+  sizes={remote ? sizes : undefined}
   alt={alt}
   width={width}
   height={height}

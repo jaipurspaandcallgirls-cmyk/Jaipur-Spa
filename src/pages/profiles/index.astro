@@ -1,25 +1,70 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import ResponsiveImage from "../../components/ResponsiveImage.astro";
+import { models } from "../../data/localImages";
+import { teamProfiles } from "../../data/team";
 ---
 
 <Layout
-  title="Available Adult Profiles"
-  description="Lawful, adult-only profile listings published only with verified identity, consent, and authorization."
+  title="Meet Our Therapists | Jaipur Spa"
+  description="Meet the Jaipur Spa wellness team, review their specialties and experience, and view their profile galleries."
 >
   <main>
     <section class="page-hero">
       <div class="container">
-        <nav class="breadcrumbs" aria-label="Breadcrumb">Home / Profiles</nav>
-        <h1>Available services, respectfully presented.</h1>
-        <p>This directory publishes only lawful, adult, voluntary listings with documented consent.</p>
+        <nav class="breadcrumbs" aria-label="Breadcrumb">Home / Therapists</nav>
+        <h1>Meet our therapists.</h1>
+        <p>
+          Experienced, professional bodywork practitioners focused on comfort,
+          clear boundaries, and individual attention. Select a profile to view
+          their gallery and enquire about an appointment.
+        </p>
       </div>
     </section>
+
     <section class="content-section">
       <div class="container">
-        <div class="empty-state">
-          <h2>No verified listings are currently published.</h2>
-          <p>Do not interpret this as availability. Listings will appear only after age, consent, identity, and authorization checks are complete.</p>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Our team</p>
+            <h2 class="section-heading">Care tailored to each guest.</h2>
+          </div>
+          <p class="section-copy">
+            Every session begins with a short consultation about pressure,
+            focus areas, and comfort.
+          </p>
         </div>
+        <div class="model-grid">
+          {teamProfiles.map((profile) => {
+            const model = models.find((item) => item.slug === profile.slug)!;
+            return (
+              <article class="model-card">
+                <a class="model-card-link" href={`/profiles/${profile.slug}`}>
+                  <div class="model-card-media">
+                    <ResponsiveImage
+                      src={model.images[0].src}
+                      alt={`${profile.displayName}, ${profile.role}`}
+                      width={model.images[0].width}
+                      height={model.images[0].height}
+                      sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
+                    />
+                    <span class="model-count">{model.images.length} photos</span>
+                  </div>
+                  <div class="model-card-body">
+                    <h3>{profile.displayName}</h3>
+                    <p class="model-role">{profile.role}</p>
+                    <p>{profile.specialties.slice(0, 2).join(" · ")}</p>
+                    <span class="model-card-cta">View profile &rarr;</span>
+                  </div>
+                </a>
+              </article>
+            );
+          })}
+        </div>
+        <p class="gallery-note">
+          Browse the <a href="/gallery">general photo gallery</a> or review our
+          <a href="/services">treatment menu</a>.
+        </p>
       </div>
     </section>
   </main>

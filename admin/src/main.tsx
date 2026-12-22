@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import {
   adminApi,
   type DashboardData,
+  type ProfileImage,
   type Profile,
   type ProfileInput,
   type ProfileStatus,
@@ -459,11 +460,157 @@ function ProfileEditor({
           <span>Voluntary consent and authorization to publish are documented.</span>
         </label>
       </section>
+      {profile ? (
+        <ImageManager profileId={profile.id} />
+      ) : (
+        <section className="verification-box image-manager">
+          <h2>Profile images</h2>
+          <p>Save this draft first, then reopen it to upload and manage its photos.</p>
+        </section>
+      )}
       <div className="form-actions">
         <button type="button" className="button button-outline" onClick={onCancel}>Cancel</button>
         <button type="submit" className="button button-dark" disabled={saving}>{saving ? "Saving…" : "Save draft"}</button>
       </div>
     </form>
+  );
+}
+
+function ImageManager({ profileId }: { profileId: string }) {
+  const [images, setImages] = useState<ProfileImage[]>([]);
+  const [previewUrls, setPreviewUrls] = useState<Record<string, string>>({});
+  const [file, setFile] = useState<File | null>(null);
+  const [altText, setAltText] = useState("");
+  const [isPrimary, setIsPrimary] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [uploading, setUploading] = useState(false);
+  const [error, setError] = useState("");
+  const [refreshKey, setRefreshKey] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    setLoading(true);
+    adminApi.getProfileImages(profileId)
+      .then((result) => { if (active) setImages(result); })
+      .catch((cause) => { if (active) setError(cause instanceof Error ? cause.message : "Could not load profile images."); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [profileId, refreshKey]);
+
+  useEffect(() => {
+    let active = true;
+    const urls: string[] = [];
+    Promise.all(images.map(async (image) => {
+      const url = await adminApi.getImagePreviewUrl(image.id);
+      urls.push(url);
+      return [image.id, url] as const;
+    }))
+      .then((entries) => {
+        if (active) setPreviewUrls(Object.fromEntries(entries));
+      })
+      .catch((cause) => {
+        if (active) setError(cause instanceof Error ? cause.message : "Could not load image previews.");
+      });
+    return () => {
+      active = false;
+      urls.forEach((url) => URL.revokeObjectURL(url));
+    };
+  }, [images]);
+
+  const upload = async () => {
+    if (!file) {
+      setError("Choose an image to upload.");
+      return;
+    }
+    setUploading(true);
+    setError("");
+    try {
+      await adminApi.uploadProfileImage(profileId, file, altText.trim(), isPrimary);
+      setFile(null);
+      setAltText("");
+      setIsPrimary(false);
+      setRefreshKey((key) => key + 1);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Image upload failed.");
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const remove = async (image: ProfileImage) => {
+    if (!window.confirm("Delete this image? This cannot be undone.")) return;
+    setError("");
+    try {
+      await adminApi.deleteProfileImage(image.id);
+      setImages((current) => current.filter((item) => item.id !== image.id));
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Image deletion failed.");
+    }
+  };
+
+  const makePrimary = async (image: ProfileImage) => {
+    setError("");
+    try {
+      await adminApi.setPrimaryImage(image.id, image.sort_order);
+      setRefreshKey((key) => key + 1);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Could not set the primary image.");
+    }
+  };
+
+  return (
+    <section className="verification-box image-manager" aria-labelledby="profile-images-heading">
+      <div className="image-manager-heading">
+        <div>
+          <h2 id="profile-images-heading">Profile images</h2>
+          <p>Images are private until the profile is published. JPEG, PNG, or WebP; maximum 15 MB each.</p>
+        </div>
+        <span className="image-count">{images.length} {images.length === 1 ? "image" : "images"}</span>
+      </div>
+      {error && <div className="notice notice-error" role="alert">{error}</div>}
+      <div className="image-upload-form">
+        <label className="field">
+          <span>Choose an image</span>
+          <input
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            onChange={(event) => setFile(event.target.files?.[0] ?? null)}
+          />
+        </label>
+        <label className="field">
+          <span>Image description (alt text)</span>
+          <input maxLength={300} value={altText} onChange={(event) => setAltText(event.target.value)} />
+        </label>
+        <label className="check-field">
+          <input type="checkbox" checked={isPrimary} onChange={(event) => setIsPrimary(event.target.checked)} />
+          <span>Set as the primary profile image.</span>
+        </label>
+        <button className="button button-dark" type="button" onClick={() => void upload()} disabled={uploading || !file}>
+          {uploading ? "Uploading…" : "Upload image"}
+        </button>
+      </div>
+      {loading ? <p className="muted">Loading images…</p> : images.length ? (
+        <div className="image-grid">
+          {images.map((image) => (
+            <article className="image-card" key={image.id}>
+              {previewUrls[image.id]
+                ? <img src={previewUrls[image.id]} alt={image.alt_text || "Profile image preview"} loading="lazy" />
+                : <div className="image-placeholder" aria-label="Loading image preview">Loading preview…</div>}
+              <div className="image-card-details">
+                <span>{image.is_primary ? "Primary image" : image.alt_text || "No description"}</span>
+                <small>{(image.byte_size / 1024 / 1024).toFixed(2)} MB</small>
+              </div>
+              <div className="image-card-actions">
+                {!image.is_primary && (
+                  <button type="button" className="button button-small button-outline" onClick={() => void makePrimary(image)}>Make primary</button>
+                )}
+                <button type="button" className="button button-small button-danger" onClick={() => void remove(image)}>Delete</button>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : <p className="muted">No images uploaded for this profile yet.</p>}
+    </section>
   );
 }
 

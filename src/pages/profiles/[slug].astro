@@ -1,20 +1,132 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import ResponsiveImage from "../../components/ResponsiveImage.astro";
 import ContactButtons from "../../components/ContactButtons.astro";
+import { getWhatsAppUrl } from "../../config/site";
+import { getModelBySlug, models } from "../../data/localImages";
+import { getTeamProfile, teamProfiles } from "../../data/team";
+import { getServiceBySlug } from "../../data/services";
 
 export function getStaticPaths() {
-  return [];
+  return models.map((model) => ({
+    params: { slug: model.slug },
+    props: { model },
+  }));
 }
+
+const { model } = Astro.props as { model: NonNullable<ReturnType<typeof getModelBySlug>> };
+const profile = getTeamProfile(model.slug)!;
+const enquiryMessage = `Hello, I would like to enquire about a session with ${profile.displayName}.`;
+const whatsappUrl = getWhatsAppUrl(enquiryMessage);
+const offeredServices = profile.serviceSlugs
+  .map((slug) => getServiceBySlug(slug))
+  .filter((service): service is NonNullable<typeof service> => Boolean(service));
+const currentIndex = models.findIndex((item) => item.slug === model.slug);
+const nextProfile = teamProfiles[(currentIndex + 1) % teamProfiles.length];
 ---
 
-<Layout title="Profile unavailable" description="No profile is currently published.">
+<Layout
+  title={`${profile.displayName} | ${profile.role} | Jaipur Spa`}
+  description={`Meet ${profile.displayName}, ${profile.role} in Jaipur. View the gallery, specialties, and book a consultation.`}
+>
   <main>
-    <section class="not-found">
+    <section class="page-hero profile-hero">
       <div class="container">
-        <h1>Profile unavailable</h1>
-        <p>This listing has not been published or may no longer be available.</p>
-        <a class="button button-dark" href="/profiles">Return to profiles</a>
-        <ContactButtons />
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          Home / Therapists / {profile.displayName}
+        </nav>
+        <p class="eyebrow">{profile.role}</p>
+        <h1>{profile.displayName}</h1>
+        <p>{profile.bio}</p>
+        <div class="profile-facts">
+          <span>{profile.experienceYears} years experience</span>
+          <span>Languages: {profile.languages.join(", ")}</span>
+          <span>{model.images.length} gallery photos</span>
+        </div>
+        <div class="profile-hero-actions">
+          {whatsappUrl && (
+            <a
+              class="button button-gold"
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Enquire about a session
+            </a>
+          )}
+          <a class="button button-outline" href="/profiles">All therapists</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="container">
+        <div class="profile-details-grid">
+          <div class="profile-details">
+            <p class="eyebrow">Profile</p>
+            <h2 class="section-heading">Approach &amp; specialties.</h2>
+            <p class="section-copy">{profile.approach}</p>
+            <h3>Specialties</h3>
+            <div class="tag-list">
+              {profile.specialties.map((specialty) => (
+                <span class="tag">{specialty}</span>
+              ))}
+            </div>
+            <h3>Treatments offered</h3>
+            <ul class="service-link-list">
+              {offeredServices.map((service) => (
+                <li>
+                  <a href={`/services/${service.slug}`}>{service.title}</a>
+                  <span>from ₹{service.options[0].priceInr.toLocaleString("en-IN")} / {service.options[0].minutes} min</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="profile-gallery-intro">
+            <p class="eyebrow">Photo gallery</p>
+            <h2 class="section-heading">{profile.displayName} &mdash; {model.images.length} photos</h2>
+            <p class="section-copy">Select any photo to view it at full size.</p>
+          </div>
+        </div>
+
+        <div class="profile-gallery">
+          {model.images.map((image, index) => (
+            <a
+              class:list={["gallery-item", { "gallery-item-primary": index === 0 }]}
+              href={image.src}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open ${image.alt} in full size`}
+            >
+              <ResponsiveImage
+                src={image.src}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
+                eager={index === 0}
+                sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
+              />
+            </a>
+          ))}
+        </div>
+
+        <div class="profile-enquiry">
+          <div>
+            <p class="eyebrow">Appointment enquiry</p>
+            <h2 class="section-heading">Book a session with {profile.displayName}.</h2>
+            <p class="section-copy">
+              Send a message with your preferred treatment, duration, and day.
+              Availability, pricing, and requirements are confirmed before any
+              appointment.
+            </p>
+            <ContactButtons message={enquiryMessage} />
+          </div>
+          <a class="next-profile" href={`/profiles/${nextProfile.slug}`}>
+            <span class="eyebrow">Next therapist</span>
+            <strong>{nextProfile.displayName}</strong>
+            <small>{nextProfile.role} &rarr;</small>
+          </a>
+        </div>
       </div>
     </section>
   </main>

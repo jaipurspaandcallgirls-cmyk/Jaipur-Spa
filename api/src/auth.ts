@@ -7,11 +7,28 @@ export interface AuthIdentity {
   subject: string;
   email: string;
   role: "SUPER_ADMIN" | "ADMIN";
-  id: string;
+  id: string | null;
+}
+
+export function isLocalDevelopmentRequest(requestUrl: string, enabled?: string): boolean {
+  if (enabled !== "true") return false;
+  const hostname = new URL(requestUrl).hostname;
+  return hostname === "localhost" || hostname === "127.0.0.1" || hostname === "::1";
 }
 
 export function requireAdmin(requiredRole?: "SUPER_ADMIN"): MiddlewareHandler<{ Bindings: Bindings; Variables: { identity: AuthIdentity } }> {
   return async (c, next) => {
+    if (isLocalDevelopmentRequest(c.req.url, c.env.LOCAL_DEV_AUTH)) {
+      c.set("identity", {
+        subject: "local-development",
+        email: "local-admin@localhost",
+        role: "SUPER_ADMIN",
+        id: null,
+      });
+      await next();
+      return;
+    }
+
     const token = c.req.header("CF-Access-Jwt-Assertion");
     const teamDomain = c.env.CF_ACCESS_TEAM_DOMAIN;
     const audience = c.env.CF_ACCESS_AUDIENCE;
