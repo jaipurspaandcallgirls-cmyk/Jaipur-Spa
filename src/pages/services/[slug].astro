@@ -3,6 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import ContactButtons from "../../components/ContactButtons.astro";
 import { services, type Service } from "../../data/services";
 import { teamProfiles } from "../../data/team";
+import { siteConfig } from "../../config/site";
 
 export function getStaticPaths() {
   return services.map((service) => ({
@@ -15,10 +16,34 @@ const { service } = Astro.props as { service: Service };
 const availableWith = teamProfiles.filter((profile) =>
   profile.serviceSlugs.includes(service.slug),
 );
-const enquiryMessage = `Hello, I would like to enquire about ${service.title}.`;
+const enquiryMessage = `Hello, I would like to enquire about ${service.title} in Jaipur.`;
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: `${service.title} in Jaipur`,
+  serviceType: service.title,
+  description: service.shortDescription,
+  areaServed: { "@type": "City", name: "Jaipur" },
+  provider: {
+    "@type": "HealthAndBeautyBusiness",
+    name: siteConfig.name,
+    url: siteConfig.canonicalBase,
+  },
+  offers: service.options.map((option) => ({
+    "@type": "Offer",
+    price: option.priceInr,
+    priceCurrency: "INR",
+    description: `${option.minutes} minute session`,
+    url: `${siteConfig.canonicalBase}/services/${service.slug}/`,
+  })),
+};
 ---
 
-<Layout title={`${service.title} in Jaipur | Jaipur Spa`} description={service.shortDescription}>
+<Layout
+  title={`${service.title} in Jaipur | ${siteConfig.name}`}
+  description={`${service.shortDescription} Book ${service.title.toLowerCase()} in Jaipur with transparent pricing and professional therapists.`}
+  schema={schema}
+>
   <main>
     <section class="page-hero">
       <div class="container">
@@ -26,7 +51,7 @@ const enquiryMessage = `Hello, I would like to enquire about ${service.title}.`;
           Home / Services / {service.title}
         </nav>
         <p class="eyebrow">{service.category} treatment</p>
-        <h1>{service.title}</h1>
+        <h1>{service.title} in Jaipur</h1>
         <p>{service.shortDescription}</p>
       </div>
     </section>

@@ -1,4 +1,4 @@
----
+﻿---
 import "../styles/global.css";
 import { siteConfig } from "../config/site";
 import Header from "../components/Header.astro";
@@ -10,9 +10,10 @@ interface Props {
   description: string;
   isHome?: boolean;
   noindex?: boolean;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const { title, description, isHome = false, noindex = false } = Astro.props;
+const { title, description, isHome = false, noindex = false, schema } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, siteConfig.canonicalBase);
 ---
 
@@ -25,6 +26,7 @@ const canonicalUrl = new URL(Astro.url.pathname, siteConfig.canonicalBase);
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex,nofollow" />}
     <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:site_name" content={siteConfig.name} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -34,6 +36,9 @@ const canonicalUrl = new URL(Astro.url.pathname, siteConfig.canonicalBase);
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <title>{title}</title>
+    {schema && (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    )}
   </head>
   <body>
     <Header isHome={isHome} />

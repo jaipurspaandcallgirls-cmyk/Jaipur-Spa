@@ -1,22 +1,37 @@
----
+﻿---
 import Layout from "../layouts/Layout.astro";
-import { getTelegramUrl, getWhatsAppUrl } from "../config/site";
+import { getTelegramUrl, getWhatsAppUrl, siteConfig } from "../config/site";
 import ContactButtons from "../components/ContactButtons.astro";
 
 const whatsappUrl = getWhatsAppUrl();
 const telegramUrl = getTelegramUrl();
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "HealthAndBeautyBusiness",
+  name: siteConfig.name,
+  url: `${siteConfig.canonicalBase}/contact/`,
+  telephone: siteConfig.whatsappNumber ? `+${siteConfig.whatsappNumber}` : undefined,
+  areaServed: "Jaipur, Rajasthan",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Jaipur",
+    addressRegion: "Rajasthan",
+    addressCountry: "IN",
+  },
+};
 ---
 
 <Layout
-  title="Contact Jaipur Spa | Appointment Enquiries"
-  description="Contact the Jaipur Spa team through WhatsApp or Telegram to confirm availability, treatments, and pricing."
+  title="Contact Jaipur Spa | Book a Massage Appointment in Jaipur"
+  description="Contact Jaipur Spa on WhatsApp or Telegram to confirm availability, treatment options, and pricing for massage and wellness appointments in Jaipur."
+  schema={schema}
 >
   <main>
     <section class="page-hero">
       <div class="container">
         <nav class="breadcrumbs" aria-label="Breadcrumb">Home / Contact</nav>
         <p class="eyebrow">Appointment enquiries</p>
-        <h1>Make a clear, respectful enquiry.</h1>
+        <h1>Book a spa appointment in Jaipur.</h1>
         <p>
           Send your preferred treatment, duration, and day. Our team will
           confirm availability, the final price, and any suitability questions

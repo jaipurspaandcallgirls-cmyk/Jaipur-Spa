@@ -1,7 +1,7 @@
----
+﻿---
 import Layout from "../layouts/Layout.astro";
 import ResponsiveImage from "../components/ResponsiveImage.astro";
-import { getTelegramUrl, getWhatsAppUrl } from "../config/site";
+import { getTelegramUrl, getWhatsAppUrl, siteConfig } from "../config/site";
 import { faqs } from "../data/faq";
 import { models } from "../data/localImages";
 import { services } from "../data/services";
@@ -9,25 +9,70 @@ import { teamProfiles } from "../data/team";
 
 const whatsappUrl = getWhatsAppUrl();
 const telegramUrl = getTelegramUrl();
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["HealthAndBeautyBusiness", "DaySpa"],
+      "@id": `${siteConfig.canonicalBase}/#business`,
+      name: siteConfig.name,
+      url: siteConfig.canonicalBase,
+      description: siteConfig.description,
+      telephone: siteConfig.whatsappNumber ? `+${siteConfig.whatsappNumber}` : undefined,
+      areaServed: { "@type": "City", name: "Jaipur" },
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Jaipur",
+        addressRegion: "Rajasthan",
+        addressCountry: "IN",
+      },
+      priceRange: "INR 1200-4000",
+      sameAs: [siteConfig.telegramLink].filter(Boolean),
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Spa and massage services in Jaipur",
+        itemListElement: services.map((service) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: service.title,
+            description: service.shortDescription,
+            url: `${siteConfig.canonicalBase}/services/${service.slug}/`,
+          },
+        })),
+      },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${siteConfig.canonicalBase}/#faq`,
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      })),
+    },
+  ],
+};
 ---
 
 <Layout
-  title="Premium Spa & Wellness in Jaipur | Jaipur Spa"
-  description="Professional massage and wellness rituals in Jaipur with clear pricing, trained therapists, private treatment rooms, and respectful enquiries."
+  title="Spa & Massage Services in Jaipur | Jaipur Spa"
+  description="Professional spa and massage services in Jaipur. Explore relaxation, therapeutic, aromatherapy, Abhyanga, and hot stone treatments with transparent pricing and easy WhatsApp enquiry."
   isHome={true}
+  schema={schema}
 >
   <main>
     <section class="hero">
       <div class="container hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow">Wellness in Jaipur</p>
+          <p class="eyebrow">Spa & Wellness in Jaipur</p>
           <h1 class="display">
-            A refined space for <span>rest and care.</span>
+            Professional spa services for <span>rest and recovery.</span>
           </h1>
           <p class="hero-lead">
-            Professional massage and wellness rituals in Jaipur, delivered by
-            trained therapists in private, calm treatment rooms with transparent
-            pricing and clear boundaries.
+            Book massage and wellness treatments in Jaipur with trained
+            therapists, private treatment rooms, transparent pricing, and a
+            respectful, consultation-first experience.
           </p>
           <div class="hero-actions">
             {whatsappUrl && (
@@ -58,7 +103,7 @@ const telegramUrl = getTelegramUrl();
         <div class="section-head">
           <div>
             <p class="eyebrow">Our services</p>
-            <h2 class="section-heading">Careful appointments, thoughtfully delivered.</h2>
+            <h2 class="section-heading">Massage and wellness services in Jaipur.</h2>
           </div>
           <p class="section-copy">
             From gentle relaxation to focused therapeutic bodywork, every
@@ -186,7 +231,7 @@ const telegramUrl = getTelegramUrl();
 
     <section class="contact-strip" id="contact">
       <div class="container contact-inner">
-        <h2>Begin with a clear, respectful enquiry.</h2>
+        <h2>Book your spa appointment in Jaipur.</h2>
         <div class="contact-actions">
           {whatsappUrl && (
             <a class="button button-dark" href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a>
