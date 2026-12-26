@@ -1,11 +1,12 @@
----
+﻿---
 import Layout from "../layouts/Layout.astro";
 import ContactButtons from "../components/ContactButtons.astro";
+import { getFullAddress, siteConfig } from "../config/site";
 ---
 
 <Layout
-  title="About Jaipur Spa | Professional Wellness in Jaipur"
-  description="Learn about Jaipur Spa's approach to professional massage, hygiene, privacy, and respectful appointment enquiries in Jaipur."
+  title={`About ${siteConfig.name} | Professional Wellness in Jaipur`}
+  description={`Learn about ${siteConfig.name}'s approach to professional massage, hygiene, privacy, and respectful appointment enquiries in Jaipur.`}
 >
   <main>
     <section class="page-hero">
@@ -14,7 +15,7 @@ import ContactButtons from "../components/ContactButtons.astro";
         <p class="eyebrow">Our philosophy</p>
         <h1>Professional standards come first.</h1>
         <p>
-          Jaipur Spa is designed as a calm, professional space for massage and
+          {siteConfig.name} is a calm, professional space for massage and
           wellness appointments in Jaipur, built around clear communication,
           trained practitioners, and respectful service.
         </p>
@@ -39,6 +40,8 @@ import ContactButtons from "../components/ContactButtons.astro";
           <li>Transparent indicative pricing confirmed before any appointment is finalised.</li>
           <li>No fabricated testimonials, ratings, availability, or business claims.</li>
         </ul>
+        <h2>Location</h2>
+        <p>{getFullAddress()}</p>
         <h2>How booking works</h2>
         <p>
           Send a WhatsApp or Telegram enquiry with your preferred treatment,

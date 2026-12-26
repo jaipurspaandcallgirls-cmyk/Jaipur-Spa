@@ -1,6 +1,6 @@
 ﻿---
 import Layout from "../layouts/Layout.astro";
-import { getTelegramUrl, getWhatsAppUrl, siteConfig } from "../config/site";
+import { getFullAddress, getPhoneDisplay, getTelegramUrl, getWhatsAppUrl, siteConfig } from "../config/site";
 import ContactButtons from "../components/ContactButtons.astro";
 
 const whatsappUrl = getWhatsAppUrl();
@@ -14,16 +14,18 @@ const schema = {
   areaServed: "Jaipur, Rajasthan",
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Jaipur",
-    addressRegion: "Rajasthan",
-    addressCountry: "IN",
+    streetAddress: siteConfig.address.line1,
+    addressLocality: siteConfig.address.city,
+    addressRegion: siteConfig.address.region,
+    postalCode: siteConfig.address.postalCode,
+    addressCountry: siteConfig.address.country,
   },
 };
 ---
 
 <Layout
-  title="Contact Jaipur Spa | Book a Massage Appointment in Jaipur"
-  description="Contact Jaipur Spa on WhatsApp or Telegram to confirm availability, treatment options, and pricing for massage and wellness appointments in Jaipur."
+  title={`Contact ${siteConfig.name} | Book a Massage Appointment in Jaipur`}
+  description={`Contact ${siteConfig.name} on WhatsApp or Telegram to confirm availability, treatment options, and pricing for massage and wellness appointments in Jaipur.`}
   schema={schema}
 >
   <main>
@@ -41,28 +43,34 @@ const schema = {
     </section>
     <section class="content-section">
       <div class="container">
-        {whatsappUrl || telegramUrl ? (
-          <div class="prose">
-            <h2>What to include in your message</h2>
-            <ul>
-              <li>Treatment name from our <a href="/services">treatment menu</a></li>
-              <li>Preferred duration (for example, 60 or 90 minutes)</li>
-              <li>Preferred day and time window</li>
-              <li>Any therapist preference from the <a href="/profiles">team page</a></li>
-              <li>Relevant health considerations, allergies, or sensitivities</li>
-            </ul>
-            <p class="price-hint">
-              An enquiry is not a confirmed booking until our team replies with
-              availability and final pricing.
-            </p>
+        <div class="prose">
+          <h2>Visit or contact us</h2>
+          <p><strong>{siteConfig.name}</strong><br />{getFullAddress()}</p>
+          {getPhoneDisplay() && (
+            <p><strong>Phone / WhatsApp:</strong> <a href={`tel:+${siteConfig.whatsappNumber}`}>{getPhoneDisplay()}</a></p>
+          )}
+
+          <h2>What to include in your message</h2>
+          <ul>
+            <li>Treatment name from our <a href="/services">treatment menu</a></li>
+            <li>Preferred duration (for example, 60 or 90 minutes)</li>
+            <li>Preferred day and time window</li>
+            <li>Any therapist preference from the <a href="/profiles">team page</a></li>
+            <li>Relevant health considerations, allergies, or sensitivities</li>
+          </ul>
+          <p class="price-hint">
+            An enquiry is not a confirmed booking until our team replies with
+            availability and final pricing.
+          </p>
+          {(whatsappUrl || telegramUrl) ? (
             <ContactButtons />
-          </div>
-        ) : (
-          <div class="empty-state">
-            <h2>Contact details pending configuration.</h2>
-            <p>No dummy number or account is displayed. Please provide verified WhatsApp and Telegram details before launch.</p>
-          </div>
-        )}
+          ) : (
+            <div class="empty-state">
+              <h2>Contact details pending configuration.</h2>
+              <p>No dummy number or account is displayed. Please provide verified WhatsApp and Telegram details before launch.</p>
+            </div>
+          )}
+        </div>
       </div>
     </section>
   </main>

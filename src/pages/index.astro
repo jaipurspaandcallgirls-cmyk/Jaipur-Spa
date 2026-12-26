@@ -22,9 +22,11 @@ const schema = {
       areaServed: { "@type": "City", name: "Jaipur" },
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Jaipur",
-        addressRegion: "Rajasthan",
-        addressCountry: "IN",
+        streetAddress: siteConfig.address.line1,
+        addressLocality: siteConfig.address.city,
+        addressRegion: siteConfig.address.region,
+        postalCode: siteConfig.address.postalCode,
+        addressCountry: siteConfig.address.country,
       },
       priceRange: "INR 1200-4000",
       sameAs: [siteConfig.telegramLink].filter(Boolean),
@@ -56,7 +58,7 @@ const schema = {
 ---
 
 <Layout
-  title="Spa & Massage Services in Jaipur | Jaipur Spa"
+  title={`Spa & Massage Services in Jaipur | ${siteConfig.name}`}
   description="Professional spa and massage services in Jaipur. Explore relaxation, therapeutic, aromatherapy, Abhyanga, and hot stone treatments with transparent pricing and easy WhatsApp enquiry."
   isHome={true}
   schema={schema}

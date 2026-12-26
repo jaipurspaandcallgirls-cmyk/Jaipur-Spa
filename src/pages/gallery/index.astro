@@ -1,62 +1,49 @@
----
+﻿---
 import Layout from "../../layouts/Layout.astro";
 import ResponsiveImage from "../../components/ResponsiveImage.astro";
 import ContactButtons from "../../components/ContactButtons.astro";
 import { galleryImages } from "../../data/localImages";
+import { siteConfig } from "../../config/site";
 ---
 
 <Layout
-  title="Photo Gallery | Jaipur Spa"
-  description="Browse the Jaipur Spa general photo gallery and enquire about appointments."
+  title={`Photo Gallery | ${siteConfig.name}`}
+  description={`Browse the ${siteConfig.name} general photo gallery and enquire about appointments.`}
 >
   <main>
     <section class="page-hero">
       <div class="container">
         <nav class="breadcrumbs" aria-label="Breadcrumb">Home / Gallery</nav>
-        <h1>A closer look at Jaipur Spa.</h1>
+        <h1>A closer look at our spa in Jaipur.</h1>
         <p>
-          A general collection of profile photographs. Select any image to view
-          it at full size, or browse individual
-          <a href="/profiles">profile galleries</a>.
+          A collection of photos from our team and space. Browse the general
+          gallery below or view individual <a href="/profiles">therapist profiles</a>
+          for their dedicated photo sets.
         </p>
       </div>
     </section>
 
-    <section class="content-section">
+    <section class="section featured">
       <div class="container">
-        <div class="gallery-heading">
-          <p class="eyebrow">General gallery</p>
-          <h2 class="section-heading">{galleryImages.length} photographs</h2>
-        </div>
-        <div class="profile-gallery gallery-grid">
+        <div class="gallery-grid">
           {galleryImages.map((image) => (
-            <a
-              class="gallery-item"
-              href={image.src}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Open ${image.alt} in full size`}
-            >
+            <figure class="gallery-card">
               <ResponsiveImage
                 src={image.src}
                 alt={image.alt}
                 width={image.width}
                 height={image.height}
-                sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
+                sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, (max-width: 1200px) 33vw, 25vw"
               />
-            </a>
+            </figure>
           ))}
         </div>
-        <div class="profile-enquiry">
-          <div>
-            <p class="eyebrow">Appointment enquiry</p>
-            <h2 class="section-heading">Ready to get in touch?</h2>
-            <p class="section-copy">
-              Confirm availability, services, and pricing directly with the team.
-            </p>
-            <ContactButtons />
-          </div>
-        </div>
+        <p class="gallery-note">
+          Additional photos and treatment-room images can be added by placing
+          files in <code>public/images/gallery/</code> and updating
+          <code>src/data/localImages.ts</code>.
+        </p>
+        <ContactButtons message="Hello, I would like to enquire after viewing the gallery." />
       </div>
     </section>
   </main>
